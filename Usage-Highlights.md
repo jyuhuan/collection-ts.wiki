@@ -5,6 +5,8 @@
 
 We will use `ArraySeq` as an example of `Seq`s. 
 
+### Construction
+
 Creating an `ArraySeq` is simple. Currently, two ways are supported:
 
 ```ts
@@ -35,6 +37,8 @@ Chaining is also possible:
 const ys = xs.filter(s => s.length < 6).map(s => "hello, " + s).flatMap(x => ArraySeq.from(...x.split('')));
 ```
 
+### Operations Between `Seq`s
+
 Zipping two lists:
 
 ```ts
@@ -48,6 +52,10 @@ const zipWithed = xs.zipWith(lengths, (x, l) => `${x}(${l})`)
 ```
 
 ## Maps
+
+We will use `HashMap` as an example.
+
+### Construction
 
 Creating a map is as easy as supplying a bunch of pairs:
 
@@ -64,6 +72,8 @@ const map1 = HashMap.from(
 );
 ```
 
+### Higher-order Functions
+
 Mapping is defined over the values, instead of over the pairs:
 
 ```ts
@@ -77,6 +87,8 @@ Filtering is defined over the keys, instead of over the pairs:
 ```ts
 const map1ShorterThanSix = map1.filterKey(s => s.length < 6);
 ```
+
+### Custom Equivalence and Hashing Strategies
 
 The `Map`s in Collection.ts also support custom types as keys, as long as the equivalence on key (a `Eq<K>` on the key type `K`) and the hashing strategy (a `Hash<K>` on the key type `K`) are provided. 
 
@@ -108,6 +120,8 @@ const map2 = HashMap.fromUnder(
 
 Notice that Collection.ts also provides some preset hashing strategies, such as the `StringHash` in the code above. Of course, the equivalence and hashing strategies can also be explicitly defined by subclassing (i.e., `PersonEq extends Eq<Person>`, and similar for `Hash<Person>`). 
 
+### Operations between `Map`s
+
 We can do Cartesian product on maps too:
 
 ```ts
@@ -116,11 +130,17 @@ const cartProd = map1.cartesianProduct(map2);
 
 ## Sets
 
+We will be using `HashSet` as an example.
+
+### Construction
+
 Creating a set is simple:
 
 ```ts
 const set1 = HashSet.from('alice', 'bob', 'catherine', 'daniel', 'emilia', 'frank');
 ```
+
+### Higher-order Functions
 
 Lazy higher-order functions are provided for `Set`s as well:
 
@@ -129,6 +149,8 @@ const shorterThanSix = set1.filter(x => x.length < 6);
 ```
 
 We will be supporting `contramap` shortly.
+
+### Operations between `Set`s
 
 Cartesian product:
 
