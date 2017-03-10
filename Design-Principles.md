@@ -16,6 +16,10 @@ This corresponds with the mathematical recursive definition of sequences:
 Linked lists are the most natural instances of this type. Sequences that support random access (such as an array) also conform to `Seq`. 
 
 
+### Random Access Sequences
+
+TODO:
+
 ## Maps
 
 A map `Map<K, V>` is considered as a function `K => V` that maps keys to values. 
