@@ -1,7 +1,7 @@
 ## Stage I <sup>[current]</sup>
 Implement sequences, sets, and maps.
 
-[fig: collection-type-hierarchy]
+<img width="700px" src="http://yuhuan.me/img/collection.ts/collection-ts-types.svg"></img>
 
 Concrete classes
 - [x] `ArraySeq<X>`
