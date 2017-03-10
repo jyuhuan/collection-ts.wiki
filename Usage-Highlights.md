@@ -115,3 +115,32 @@ const cartProd = map1.cartesianProduct(map2);
 ```
 
 ## Sets
+
+Creating a set is simple:
+
+```ts
+const set1 = HashSet.from('alice', 'bob', 'catherine', 'daniel', 'emilia', 'frank');
+```
+
+Lazy higher-order functions are provided for `Set`s as well:
+
+```ts
+const shorterThanSix = set1.filter(x => x.length < 6);
+```
+
+We will be supporting `contramap` shortly.
+
+Cartesian product:
+
+```ts
+const set2 = HashSet.from(true, false);
+const cartProd = set1.cartesianProduct(set2);
+```
+
+Operations between sets (currently supported are union and intersection):
+
+```ts
+const set3 = HashSet.from('daniel', 'emilia', 'frank', 'gina', 'howard', 'ian');
+const union = set1.union(set3);
+const intersect = set1.intersect(set3);
+```
