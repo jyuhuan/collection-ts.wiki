@@ -18,7 +18,7 @@ More construction methods (such as `fill`) will be added shortly.
 
 ### Higher-order Functions
 
-Standard higher-order functions are supported. One important feature of Collection.ts is that these methods are guaranteed to be lazily evaluated, meaning that they will not be executed until the elements in the collection is queried. 
+Standard higher-order functions are supported. One important feature of Collection.ts is that nearly all higher-order transformational functions are guaranteed to be lazily evaluated, meaning that they will not be executed until the elements in the collection is queried. 
 
 In addition, the return type of these operations will be the most specific type that supports the operation. In some collection libraries, performing a `map` on a `Seq` will result in an `Iterable`. In contrast, Collection.ts will still return `Seq`, yet maintaining the lazy evaluation property.
 
